@@ -51,6 +51,7 @@ section>h2{text-align:center;font-size:clamp(1.8rem,4vw,2.6rem);font-weight:900;
 .grp>h3{font-size:1.35rem;color:var(--gold);margin-bottom:22px;padding-inline-start:14px;border-inline-start:3px solid var(--gold)}
 .vg{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px}
 .v{display:block;aspect-ratio:9/16;border:1px solid var(--line);border-radius:16px;background:var(--fb);background-size:cover;background-position:center;color:#fff;text-decoration:none}
+.v.v-brand{background-color:#121212;background-size:contain,cover;background-repeat:no-repeat;background-position:center}
 .v::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(0,0,0,.85),transparent 55%)}
 .v b{position:absolute;z-index:2;bottom:14px;inset-inline:14px}
 .pl{position:absolute;z-index:2;top:50%;left:50%;width:62px;height:62px;margin:-31px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#000;display:grid;place-items:center;animation:pulse 2s infinite}
@@ -72,9 +73,19 @@ section>h2{text-align:center;font-size:clamp(1.8rem,4vw,2.6rem);font-weight:900;
 .mt{display:flex;gap:26px;width:max-content;animation:mq 45s linear infinite}
 .mq:hover .mt{animation-play-state:paused}
 @keyframes mq{to{transform:translateX(-50%)}}
-.pt{width:150px;height:110px;border-radius:14px;background:#f4f1e8;display:grid;place-items:center;padding:12px;border:1px solid var(--line);filter:grayscale(.7);transition:.3s}
-a.pt:hover{filter:none;box-shadow:0 0 28px rgba(212,175,55,.65);border-color:var(--gold);transform:scale(1.07)}
-.pt img{max-width:100%;max-height:100%;object-fit:contain}
+.pt{width:154px;height:112px;border-radius:14px;background:linear-gradient(155deg,rgba(26,26,26,.94),rgba(12,12,12,.98));display:grid;place-items:center;padding:6px;border:1px solid rgba(212,175,55,.32);transition:.3s}
+a.pt:hover,.pt:hover{box-shadow:0 0 28px rgba(212,175,55,.65);border-color:var(--gold);transform:scale(1.06)}
+.pt img{width:100%;height:100%;object-fit:contain;border-radius:10px}
+.cl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px}
+.cl-card{position:relative;display:flex;flex-direction:column;gap:12px;padding:18px;border-radius:18px;background:linear-gradient(155deg,rgba(28,28,28,.92),rgba(13,13,13,.98));backdrop-filter:blur(12px);border:1px solid rgba(212,175,55,.34);color:#fff;text-decoration:none;transition:.3s}
+.cl-card:hover{border-color:#D4AF37;box-shadow:0 14px 38px rgba(212,175,55,.28);transform:translateY(-4px)}
+.cl-logo{height:132px;border-radius:13px;background:radial-gradient(circle at 50% 45%,rgba(212,175,55,.1),rgba(10,10,10,.96));border:1px solid rgba(212,175,55,.18);display:grid;place-items:center;padding:8px;overflow:hidden}
+.cl-logo img{width:100%;height:100%;object-fit:contain;border-radius:9px}
+.cl-info{display:flex;flex-direction:column;gap:8px;flex:1;justify-content:space-between}
+.cl-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.cl-name{font-weight:800;font-size:1rem;color:#fff;font-family:'Montserrat','Cairo',sans-serif}
+.cl-badge{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;background:linear-gradient(135deg,#FFF099,#D4AF37,#B8860B);color:#000;font-size:.74rem;font-weight:900;box-shadow:0 0 14px rgba(212,175,55,.38);white-space:nowrap}
+.cl-cta{font-size:.8rem;font-weight:700;color:#F3D97D;display:inline-flex;align-items:center;gap:5px;opacity:.9}
 .ci{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;margin-bottom:26px}
 .ci a{color:var(--tx);text-decoration:none}
 .soc{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
@@ -187,7 +198,8 @@ body.light .sr-wrap{box-shadow:0 20px 55px rgba(0,0,0,.22),0 0 36px rgba(212,175
   </div>
 </section>
 <section id="services"><h2 class="gt"></h2><p class="sub"></p><div class="grid" id="sv"></div></section>
-<section id="videos"><h2 class="gt"></h2><p class="sub"></p><div id="vd"></div></section>
+<section id="clients"><h2 class="gt"></h2><p class="sub"></p><div class="cl-grid" id="cl"></div></section>
+<section id="videos"><h2 class="gt"></h2><p class="sub"></p><div class="tabs" id="vtabs"></div><div id="vd"></div></section>
 <section id="designs"><h2 class="gt"></h2><p class="sub"></p><div class="tabs" id="tabs"></div><div id="gl"></div></section>
 <section id="team"><h2 class="gt"></h2><p class="sub"></p><div class="grid" id="tm"></div></section>
 <section id="partners"><h2 class="gt"></h2><p class="sub"></p><div class="mq"><div class="mt" id="pm"></div></div></section>
@@ -205,12 +217,28 @@ const SITE={
   p:{ar:"مونتاج سينمائي • تصميم جرافيك • حملات ممولة • إدارة صفحات • مواقع تفاعلية",en:"Cinematic Video • Graphic Design • Paid Ads • Page Management • Interactive Websites"}},
  sec:{
   services:{n:{ar:"الخدمات",en:"Services"},t:{ar:"خدماتنا",en:"Our Services"},s:{ar:"كل اللي يحتاجه براندك في مكان واحد",en:"Everything your brand needs in one place"}},
-  videos:{n:{ar:"الفيديوهات",en:"Videos"},t:{ar:"معرض الفيديوهات",en:"Video Portfolio"},s:{ar:"دوس على أي فيديو يفتح على فيسبوك",en:"Tap any video to watch it on Facebook"}},
+  clients:{n:{ar:"أعمالنا",en:"Client Work"},t:{ar:"شركاؤنا وقائمة أعمالنا",en:"Our Partners & Client Work"},s:{ar:"اضغط على أي براند لترى أعمالنا وإدارتنا له على السوشيال ميديا",en:"Tap any brand to view our work & social media management"}},
+  videos:{n:{ar:"الفيديوهات",en:"Videos"},t:{ar:"معرض الفيديوهات",en:"Video Portfolio"},s:{ar:"اختار القسم وشاهد الفيديوهات على فيسبوك",en:"Pick a category and watch our videos on Facebook"}},
   designs:{n:{ar:"التصاميم",en:"Designs"},t:{ar:"معرض التصميمات",en:"Design Portfolio"},s:{ar:"اختار القسم وشوف شغلنا بحجمه الكامل",en:"Pick a category and view our work in full size"}},
   team:{n:{ar:"الفريق",en:"Team"},t:{ar:"فريق العمل",en:"Meet The Team"},s:{ar:"ناس بتحب شغلها وبتتقنه",en:"People who love what they do"}},
   partners:{n:{ar:"الشركاء",en:"Partners"},t:{ar:"شركاء النجاح",en:"Success Partners"},s:{ar:"دوس على اللوجو تفتح صفحة العميل",en:"Tap a logo to open the client's page"}},
   contact:{n:{ar:"تواصل",en:"Contact"},t:{ar:"خلينا نكبّر براندك",en:"Let's Grow Your Brand"},s:{ar:"قولنا على براندك ونجهزلك الخطة المناسبة",en:"Tell us about your brand and we'll shape the plan"}}
  },
+ clients:[
+  {n:"Cairo Fashion & Tex",img:"partners/21.jpeg",url:"https://www.facebook.com/CairoFashionAndTex",b:{ar:"+154K متابع",en:"+154K Followers"}},
+  {n:"Terre des hommes (أرض الإنسان)",img:"partners/19.jpg",url:"https://www.facebook.com/photo/?fbid=1024592570509114&set=a.108768765424837",b:{ar:"+80K متابع",en:"+80K Followers"}},
+  {n:"El-Sabah Homewear (الصباح)",img:"partners/18.jpeg",url:"https://www.facebook.com/Elsabahomewear",b:{ar:"+54K متابع",en:"+54K Followers"}},
+  {n:"Cairo Mother",img:"partners/20.jpg",url:"https://www.facebook.com/CairoMotherPyjama",b:{ar:"+20K متابع",en:"+20K Followers"}},
+  {n:"Trend Media",img:"partners/22.jpg",url:"https://www.facebook.com/TrendMediaStudios",b:{ar:"+15K متابع",en:"+15K Followers"}},
+  {n:"O&R Fashion",img:"partners/17.jpg",url:"https://www.facebook.com/orfashionegy",b:{ar:"+10K متابع",en:"+10K Followers"}},
+  {n:"AVÈRA",img:"partners/1.png",url:"https://www.facebook.com/share/1FK4dLmpqX/?mibextid=wwXIfr"},
+  {n:"Topwin",img:"partners/4.png",url:"https://www.facebook.com/share/1EirzYs49Z/?mibextid=wwXIfr"},
+  {n:"Pharmacy Tantawy",img:"partners/7.png",url:"https://www.facebook.com/share/1CdTKBN7Bm/?mibextid=wwXIfr"},
+  {n:"Morsy El-Garil",img:"partners/13.png",url:"https://www.facebook.com/share/19zQksfDa4/?mibextid=wwXIfr"},
+  {n:"El-Zouq El-Aly UPVC",img:"partners/14.png",url:"https://www.facebook.com/share/1DG4Y6UaHc/?mibextid=wwXIfr"},
+  {n:"Ismail Sobhy Taalab",img:"partners/15.jpeg",url:"https://www.facebook.com/profile.php?id=61592695622609"},
+  {n:"Nibras Law Firm",img:"partners/16.jpeg",url:"https://www.facebook.com/nibraslawfirmeg"}
+ ],
  services:[
   ["🎯",{ar:"إعلانات ميتا الممولة",en:"Meta Paid Ads"},{ar:"حملات على فيسبوك وانستجرام مبنية على عائد قابل للقياس.",en:"Facebook & Instagram campaigns built around measurable return."}],
   ["🎬",{ar:"إنتاج ومونتاج الفيديو",en:"Video Production"},{ar:"ريلز وتوكينج هيد وتأثيرات حركية ومونتاج سينمائي.",en:"Reels, talking-head videos, motion effects and cinematic edits."}],
@@ -221,7 +249,12 @@ const SITE={
  ],
  videos:[
   {n:{ar:"🎥 فيديوهات توكينج هيد (Talking Head)",en:"🎥 Talking Head Videos"},p:{ar:"توكينج هيد",en:"Talking Head"},c:"thumbs/cover-legal.jpg",u:["https://www.facebook.com/share/v/1DmnuUcYC1/","https://www.facebook.com/share/v/1MHhkcDnTe/","https://www.facebook.com/share/v/19RpymmeUS/","https://www.facebook.com/share/r/1E5H79y8wC/"]},
-  {n:{ar:"🎬 ريلز تعليمية وموشن ستوري (Educational & Storytelling Reels)",en:"🎬 Educational & Storytelling Reels"},p:{ar:"ريلز تعليمي",en:"Educational Reel"},c:"thumbs/cover-edu.jpg",u:["https://www.facebook.com/share/v/1DgQp6MzGC/","https://www.facebook.com/share/r/196wcR7GCq/","https://www.facebook.com/share/v/1F2hg15UnT/","https://www.facebook.com/share/v/1F4AEsRV1L/","https://www.facebook.com/share/v/1964MsX73X/","https://www.facebook.com/share/p/1JrkPhnAme/"]}
+  {n:{ar:"🎬 ريلز تعليمية وموشن ستوري",en:"🎬 Educational & Storytelling Reels"},p:{ar:"ريلز تعليمي",en:"Educational Reel"},c:"thumbs/cover-edu.jpg",u:["https://www.facebook.com/share/v/1DgQp6MzGC/","https://www.facebook.com/share/r/196wcR7GCq/","https://www.facebook.com/share/v/1F2hg15UnT/","https://www.facebook.com/share/v/1F4AEsRV1L/","https://www.facebook.com/share/v/1964MsX73X/","https://www.facebook.com/share/p/1JrkPhnAme/"]},
+  {n:{ar:"👗 محتوى وبراندات الملابس (Fashion & Brands)",en:"👗 Fashion & Brands Content"},brand:1,items:[
+   {t:"O&R Fashion",c:"partners/17.jpg",u:"https://www.facebook.com/share/r/18x3Y3rk2B/"},
+   {t:{ar:"El-Sabah Homewear (الصباح)",en:"El-Sabah Homewear"},c:"partners/18.jpeg",u:"https://www.facebook.com/share/r/1E2bwex9mv/"},
+   {t:"Trend Media",c:"partners/22.jpg",u:"https://www.facebook.com/TrendMediaStudios"}
+  ]}
  ],
  cats:[
   {d:"Logo",p:"logo",n:{ar:"الشعارات",en:"Logos"}},
@@ -290,7 +323,7 @@ const SITE={
   ["Terre des hommes (أرض الإنسان)","19.jpg","https://www.facebook.com/photo/?fbid=1024592570509114&set=a.108768765424837"],
   ["Cairo Mother","20.jpg","https://www.facebook.com/CairoMotherPyjama"],
   ["Cairo Fashion & Tex","21.jpeg","https://www.facebook.com/CairoFashionAndTex"],
-  ["Trend Media","22.jpg",""]
+  ["Trend Media","22.jpg","https://www.facebook.com/TrendMediaStudios"]
  ],
  showreel:[
   {
@@ -336,7 +369,7 @@ const UI={ar:{lg:"English",cta:"تواصل معنا",hw:"ابدأ على وات�
 
 /* ===== الكود: متعدلهوش ===== */
 const $=id=>document.getElementById(id);
-let L="ar",TH="dark",cur=0;
+let L="ar",TH="dark",cur=0,vCur=0;
 const t=o=>typeof o==="string"?o:o[L];
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("show");io.unobserve(e.target);setTimeout(()=>e.target.classList.remove("rv","show"),900)}}),{threshold:.1});
 const watch=()=>document.querySelectorAll(".rv:not(.w)").forEach(e=>{e.classList.add("w");io.observe(e)});
@@ -356,7 +389,17 @@ async function loadCat(c){
  }
  if(!any)c.g.innerHTML=`<p class="msg">${UI[L].soon}</p>`;
 }
-function showCat(k){cur=k;SITE.cats.forEach((c,i)=>c.g.hidden=i!==k);document.querySelectorAll(".tab").forEach((b,i)=>b.classList.toggle("on",i===k));loadCat(SITE.cats[k])}
+function showCat(k){cur=k;SITE.cats.forEach((c,i)=>c.g.hidden=i!==k);$("tabs").querySelectorAll(".tab").forEach((b,i)=>b.classList.toggle("on",i===k));loadCat(SITE.cats[k])}
+function renderVideos(){
+ const g=SITE.videos[vCur];
+ $("vtabs").querySelectorAll(".tab").forEach((b,i)=>b.classList.toggle("on",i===vCur));
+ if(g.brand){
+  $("vd").innerHTML=`<div class="vg">${g.items.map(it=>`<a class="v v-brand tilt rv" href="${it.u}" target="_blank" rel="noopener" style="background-image:url('${it.c}'),var(--fb)"><span class="pl">▶</span><b>${t(it.t)}</b></a>`).join("")}</div>`;
+ }else{
+  $("vd").innerHTML=`<div class="vg">${g.u.map((u,i)=>`<a class="v tilt rv" href="${u}" target="_blank" rel="noopener" style="background-image:url('${g.c}'),var(--fb)"><span class="pl">▶</span><b>${t(g.p)} ${String(i+1).padStart(2,"0")}</b></a>`).join("")}</div>`;
+ }
+ watch();
+}
 
 /* Lightbox */
 let LB=[],li=0;
@@ -418,9 +461,12 @@ function render(){
  renderShowreel();
  for(const k in S.sec){$(k).querySelector("h2").textContent=t(S.sec[k].t);$(k).querySelector(".sub").textContent=t(S.sec[k].s)}
  $("sv").innerHTML=S.services.map(s=>`<div class="glass tilt rv"><div class="ic">${s[0]}</div><h3>${t(s[1])}</h3><p>${t(s[2])}</p></div>`).join("");
- $("vd").innerHTML=S.videos.map(g=>`<div class="grp"><h3>${t(g.n)}</h3><div class="vg">${g.u.map((u,i)=>`<a class="v tilt rv" href="${u}" target="_blank" rel="noopener" style="background-image:url('${g.c}'),var(--fb)"><span class="pl">▶</span><b>${t(g.p)} ${String(i+1).padStart(2,"0")}</b></a>`).join("")}</div></div>`).join("");
+ $("cl").innerHTML=S.clients.map(c=>`<a class="cl-card tilt rv" href="${c.url}" target="_blank" rel="noopener"><div class="cl-logo"><img src="${c.img}" alt="${c.n}" loading="lazy"></div><div class="cl-info"><div class="cl-top"><span class="cl-name">${c.n}</span>${c.b?`<span class="cl-badge">${t(c.b)}</span>`:""}</div><span class="cl-cta">${L==="ar"?"عرض الأعمال والصفحة ↗":"View Page & Work ↗"}</span></div></a>`).join("");
+ $("vtabs").innerHTML=S.videos.map((g,i)=>`<button class="tab${i===vCur?" on":""}" data-vi="${i}">${t(g.n)}</button>`).join("");
+ $("vtabs").querySelectorAll(".tab").forEach(b=>b.onclick=()=>{vCur=+b.dataset.vi;renderVideos()});
+ renderVideos();
  $("tabs").innerHTML=S.cats.map((c,i)=>`<button class="tab${i===cur?" on":""}" data-i="${i}">${t(c.n)}</button>`).join("");
- document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>showCat(+b.dataset.i));
+ $("tabs").querySelectorAll(".tab").forEach(b=>b.onclick=()=>showCat(+b.dataset.i));
  $("tm").innerHTML=S.team.map(m=>`<article class="glass tilt tc rv"><div class="av"><span>${t(m.i)}</span><img src="${m.ph}" alt="" onerror="this.remove()"></div><h3 class="gt">${t(m.n)}</h3><div class="rl">${t(m.r)}</div><p>${t(m.b)}</p></article>`).join("");
  const pl=S.partners.map(p=>{const im=`<img src="partners/${p[1]}" alt="${p[0]}" loading="lazy">`;return p[2]?`<a class="pt" href="${p[2]}" target="_blank" rel="noopener" title="${p[0]}">${im}</a>`:`<span class="pt" title="${p[0]}">${im}</span>`}).join("");
  $("pm").innerHTML=pl+pl;
